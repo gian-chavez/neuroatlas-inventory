@@ -1,0 +1,458 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="International registry of neuroanatomical,
+          histological and tract-tracing collections.">
+
+    <title>NeuroAtlas | Collections Registry</title>
+
+    <link rel="stylesheet" href="/style.css">
+    <script defer src="/app.js"></script>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header>
+        <div class="wrap">
+
+            <div class="brand">
+                <div class="brand-icon">
+                    <svg viewBox="0 0 48 48"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.8">
+
+                        <path d="M24 7
+                                 C18 1 8 7 9 15
+                                 C1 19 4 31 11 33
+                                 C9 42 21 45 24 37
+                                 C27 45 39 42 37 33
+                                 C44 31 47 19 39 15
+                                 C40 7 30 1 24 7Z"/>
+
+                        <path d="M24 7V37
+                                 M9 15Q19 12 19 23
+                                 M39 15Q29 12 29 23
+                                 M11 33Q17 35 19 28
+                                 M37 33Q31 35 29 28"/>
+
+                        <circle cx="19" cy="23" r="2"/>
+                        <circle cx="29" cy="23" r="2"/>
+                    </svg>
+                </div>
+
+                <div>
+                    <div class="eyebrow">
+                        INTERNATIONAL NEUROANATOMY INITIATIVE
+                    </div>
+
+                    <div class="brand-name">
+                        NeuroAtlas
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero">
+
+                <div class="hero-label">
+                    COMMUNITY COLLECTIONS REGISTRY
+                </div>
+
+                <h1>
+                    Connecting collections.<br>
+                    Advancing neuroanatomy.
+                </h1>
+
+                <p>
+                    A collaborative inventory of histological,
+                    tract-tracing and multimodal neuroanatomical
+                    collections worldwide.
+                </p>
+
+                <div class="hero-actions">
+
+                    <button class="primary"
+                            type="button"
+                            onclick="document.querySelector(
+                                'nav [data-view=submit]'
+                            ).click()">
+
+                        + Register a collection
+
+                    </button>
+
+                    <button type="button"
+                            onclick="document.querySelector(
+                                'nav [data-view=browse]'
+                            ).click()">
+
+                        Explore inventory
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+    </header>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="wrap">
+
+        <div class="notice">
+            <strong>Community initiative — </strong>
+            Registration documents the existence and
+            availability of scientific material.
+            It does not imply consent to share collections
+            or experimental data.
+        </div>
+
+
+        <!-- STATISTICS -->
+
+        <div class="dashboard-heading">
+            <div>
+                <h2>Inventory overview</h2>
+                <p>Current status of the collections registry.</p>
+            </div>
+
+            <span class="live-indicator">
+                <span class="live-dot"></span>
+                Registry overview
+            </span>
+        </div>
+
+        <div class="stats">
+
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <svg viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.6">
+                        <ellipse cx="12" cy="5" rx="8" ry="3"/>
+                        <path d="M4 5V19
+                                 C4 23 20 23 20 19V5
+                                 M4 12C4 16 20 16 20 12"/>
+                    </svg>
+                </div>
+
+                <strong id="count">0</strong>
+                <span>Registered collections</span>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <svg viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.6">
+                        <path d="M9 3H15V6H9Z
+                                 M10 6V12
+                                 H14V6
+                                 M12 12V16
+                                 M7 16H17
+                                 M5 21H20
+                                 M17 6
+                                 C23 13 19 20 12 20"/>
+                    </svg>
+                </div>
+
+                <strong id="casecount">0</strong>
+                <span>Documented cases</span>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <svg viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.6">
+                        <path d="M12 2L22 7L12 12L2 7Z
+                                 M2 12L12 17L22 12
+                                 M2 17L12 22L22 17"/>
+                    </svg>
+                </div>
+
+                <strong id="estimate">—</strong>
+                <span>Reported estimated cases*</span>
+            </div>
+
+        </div>
+
+        <small class="stat-note">
+            * Sum of known collection estimates.
+            Collections may contain overlapping material.
+        </small>
+
+
+        <!-- NAVIGATION -->
+
+        <nav aria-label="Application navigation">
+
+            <button data-view="browse"
+                    class="active"
+                    type="button">
+                Explore inventory
+            </button>
+
+            <button data-view="submit"
+                    type="button">
+                Register collection
+            </button>
+
+            <button data-view="cases"
+                    type="button">
+                Experimental cases
+            </button>
+
+        </nav>
+
+        <div id="status"
+             role="status"
+             aria-live="polite">
+        </div>
+
+
+        <!-- COLLECTION BROWSER -->
+
+        <section id="browse">
+
+            <div class="sectionhead">
+
+                <div>
+                    <div class="section-label">
+                        COLLECTION DATABASE
+                    </div>
+
+                    <h2>Available collections</h2>
+
+                    <p>
+                        Discover existing scientific material
+                        and assess its potential for integration.
+                    </p>
+                </div>
+
+                <div class="exports">
+
+                    <a href="/api/collections.csv">
+                        ↓ Export CSV
+                    </a>
+
+                    <a href="/api/export.json">
+                        ↓ Export JSON
+                    </a>
+
+                </div>
+
+            </div>
+
+            <div class="filters">
+
+                <input id="search"
+                       type="search"
+                       placeholder="Search collections, species, tracers..."
+                       aria-label="Search collections">
+
+                <select id="modfilter"
+                        aria-label="Filter modality">
+
+                    <option value="">
+                        All modalities
+                    </option>
+
+                </select>
+
+                <select id="sharefilter"
+                        aria-label="Filter integration interest">
+
+                    <option value="">
+                        All integration statuses
+                    </option>
+
+                </select>
+
+            </div>
+
+            <div id="results"></div>
+
+        </section>
+
+
+        <!-- COLLECTION SUBMISSION -->
+
+        <section id="submit" hidden>
+
+            <div class="section-label">
+                CONTRIBUTE TO THE INVENTORY
+            </div>
+
+            <h2 id="formtitle">
+                Register a collection
+            </h2>
+
+            <p>
+                Help establish an overview of existing
+                neuroanatomical collections and their potential
+                for future integration.
+            </p>
+
+            <div class="form-intro">
+
+                <strong>Before you begin</strong>
+
+                <p>
+                    Only the collection name and institution
+                    are required. Additional information is
+                    welcome but may be left unspecified when
+                    it is unavailable.
+                </p>
+
+                <p>
+                    You do not need to upload, convert or
+                    reorganize any existing scientific data.
+                </p>
+
+            </div>
+
+            <form id="collectionform">
+
+                <div id="collectionfields"></div>
+
+                <div class="actions">
+
+                    <button type="submit"
+                            class="primary">
+                        Save collection
+                    </button>
+
+                    <button type="button"
+                            id="resetcollection">
+                        Clear form
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+
+        <!-- EXPERIMENTAL CASES -->
+
+        <section id="cases" hidden>
+
+            <div class="sectionhead">
+
+                <div>
+
+                    <div class="section-label">
+                        EXPERIMENTAL METADATA
+                    </div>
+
+                    <h2>Experimental cases</h2>
+
+                    <p>
+                        Document individual subjects and
+                        experiments within registered collections.
+                    </p>
+
+                </div>
+
+                <a href="/api/cases.csv">
+                    ↓ Export CSV
+                </a>
+
+            </div>
+
+            <div class="form-intro">
+
+                <strong>Optional case-level documentation</strong>
+
+                <p>
+                    Individual experimental cases can be added
+                    progressively. A complete case inventory
+                    is not required to register a collection.
+                </p>
+
+            </div>
+
+            <form id="caseform">
+
+                <div id="casefields"></div>
+
+                <div class="actions">
+
+                    <button class="primary"
+                            type="submit">
+                        Save case
+                    </button>
+
+                    <button type="button"
+                            id="resetcase">
+                        Clear form
+                    </button>
+
+                </div>
+
+            </form>
+
+            <div class="subsection-heading">
+                <h3>Registered cases</h3>
+
+                <p>
+                    Previously documented experimental material.
+                </p>
+            </div>
+
+            <div id="caseresults"></div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <div class="wrap footer-content">
+
+            <div>
+                <strong>NeuroAtlas</strong>
+
+                <p>
+                    International Neuroanatomical
+                    Collections Registry
+                </p>
+            </div>
+
+            <div class="footer-meta">
+
+                <span>Research prototype v0.1</span>
+
+                <span>
+                    No public data sharing enabled
+                </span>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+</body>
+
+</html>
